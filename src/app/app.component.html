@@ -1,0 +1,9 @@
+<label>Selecionar Livro: </label>
+<input
+  type="text"
+  [(ngModel)]="livroSelecionado"
+  (keyup.enter)="adicionarLivro()"
+/>
+<div>
+  <app-livro></app-livro>
+</div>
