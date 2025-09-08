@@ -1,9 +1,34 @@
-<label>Selecionar Livro: </label>
-<input
-  type="text"
-  [(ngModel)]="livroSelecionado"
-  (keyup.enter)="adicionarLivro()"
-/>
-<div>
-  <app-livro></app-livro>
+<div class="container">
+  <header>
+    <h1>📚 Biblioteca Observable Angular</h1>
+    <p>Gerencie seus livros de forma reativa e elegante!</p>
+  </header>
+  <section class="form-section">
+    <label for="livro">Adicionar novo livro:</label>
+    <input
+      id="livro"
+      type="text"
+      [(ngModel)]="livroSelecionado"
+      (keyup.enter)="adicionarLivro()"
+      placeholder="Digite o nome do livro"
+    />
+    <button (click)="adicionarLivro()">Adicionar</button>
+    <span class="sucesso" *ngIf="sucesso">Livro adicionado com sucesso!</span>
+  </section>
+  <section class="contador-section">
+    <app-livro></app-livro>
+  </section>
+  <section class="lista-section" *ngIf="livros.length">
+    <h2>Livros cadastrados</h2>
+    <ul>
+      <li *ngFor="let livro of livros">
+        <span class="livro-id">#{{ livro.Id }}</span>
+        <span class="livro-nome">{{ livro.Nome }}</span>
+        <button class="btn-excluir" (click)="removerLivro(livro.Id)">Excluir</button>
+      </li>
+    </ul>
+  </section>
+  <footer>
+    <small>Desenvolvido para demonstração de Observables e Angular &copy; 2025</small>
+  </footer>
 </div>

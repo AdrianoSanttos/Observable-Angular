@@ -7,6 +7,9 @@ import { BehaviorSubject, Subject } from 'rxjs';
 })
 export class LivroService {
   private livros: LivroModel[] = [];
+  getLivros() {
+    return [...this.livros];
+  }
   //Observable
   private livroAdicionado$ = new BehaviorSubject<number>(0);
 
@@ -22,6 +25,11 @@ export class LivroService {
     //Adiciona na lista
     this.livros.push(livroAdicionar);
     //Observable
+    this.livroAdicionado$.next(this.livros.length);
+  }
+
+  removerLivro(id: number) {
+    this.livros = this.livros.filter((livro: LivroModel) => livro.Id !== id);
     this.livroAdicionado$.next(this.livros.length);
   }
 }

@@ -1,49 +1,48 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Observable, Subscriber } from 'rxjs';
-import { LivroComponent } from './livros/livro.component';
+import { CommonModule } from '@angular/common';
 import { LivroService } from './livros/livro.service';
+import { LivroModel } from './livros/livro.model';
+import { LivroComponent } from './livros/livro.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, LivroComponent],
+  imports: [CommonModule, FormsModule, LivroComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {
   livroSelecionado = '';
+  livros: LivroModel[] = [];
+  sucesso: boolean = false;
 
   //Instancia o serviço que irá adicionar o livro
-  constructor(private service: LivroService) {}
+  constructor(private readonly service: LivroService) {}
 
   ngOnInit(): void {
-    this.timer$.subscribe((x) => {
-      console.log(x);
-    });
-    // this.timer.then((retorno) => {
-    //   console.log(retorno);
-    // });
+    // Carrega livros ao iniciar
+    this.livros = this.service.getLivros();
   }
 
   adicionarLivro() {
-    //Chama o serviço que irá adicionar o livro
+    if (!this.livroSelecionado.trim()) return;
     this.service.adicionarLivro(this.livroSelecionado);
-
+    this.livros = this.service.getLivros();
+    this.sucesso = true;
+    setTimeout(() => (this.sucesso = false), 1500);
     this.livroSelecionado = '';
   }
 
   //Exemplo de observable
-  private timer$ = new Observable<string>((sub) => {
-    setTimeout((): void => {
-      sub.next('Aqui é meu subscribe');
-    });
-  });
-
-  //Exemplo de promisse Timer
-  // private timer = new Promise<string>((resolve): void => {
+  // private timer$ = new Observable<string>((sub) => {
   //   setTimeout((): void => {
-  //     resolve('Aqui é minha promise');
-  //   }, 5000);
+  //     sub.next('Aqui é meu subscribe');
+  //   });
   // });
+
+  removerLivro(id: number) {
+    this.service.removerLivro(id);
+    this.livros = this.service.getLivros();
+  }
 }
