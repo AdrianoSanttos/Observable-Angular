@@ -57,6 +57,18 @@ Main Page
   <img src="./docs/page.jpg" alt="Main Page" width="100%">
 </p>
 
+Karma | Jasmine
+
+<p align="center">
+  <img src="./docs/karma.jpg" alt="Main Page" width="100%">
+</p>
+
+Coverage
+
+<p align="center">
+  <img src="./docs/test.jpg" alt="Main Page" width="100%">
+</p>
+
 ## 👨‍💻 Autor
 Adriano Santos
 

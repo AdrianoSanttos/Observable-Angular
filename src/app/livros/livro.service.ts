@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { LivroModel } from './livro.model';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +11,7 @@ export class LivroService {
     return [...this.livros];
   }
   //Observable
-  private livroAdicionado$ = new BehaviorSubject<number>(0);
+  private readonly livroAdicionado$ = new BehaviorSubject<number>(0);
 
   obterLivroQuantidade() {
     return this.livroAdicionado$.asObservable();
